@@ -19,6 +19,7 @@ Disallow: /survey.html
 Disallow: /survey-dashboard.html
 Disallow: /survey-validate.js
 Disallow: /qr-generator.html
+Disallow: /warpmachina/alpha
 Disallow: /kb.html
 Disallow: /kb-share.html
 Disallow: /api/

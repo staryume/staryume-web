@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WARP MACHINA ALPHA | STARYUME WEB</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="staryume">
+
+    <!--
+      Comiket C109 alpha redeem page. Codes, downloads and admin live in a separate
+      Cloudflare Worker (warp-machina-download). Set WORKER_URL below and the matching
+      connect-src host in netlify.toml when that Worker is deployed.
+    -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="icon" type="image/svg+xml" href="/assets/coreimg/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Rajdhani:wght@500;600;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+TC:wght@400;700&family=Montserrat:ital,wght@1,650&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        sans: ['"Inter"', '"Noto Sans JP"', '"Noto Sans TC"', 'sans-serif'],
+                        tech: ['"Rajdhani"', 'sans-serif'],
+                        nav: ['"Montserrat"', 'sans-serif'], 
+                    },
+                    colors: { 'tech-purple': '#D8B4FE', 'tech-black': '#0a0a0a', 'tech-gray': '#f2f2f2' },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #D8B4FE; }
+        .lang-menu { opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s ease; }
+        .lang-menu.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        [data-t] { text-wrap: pretty; }
+        #code-input::placeholder { color: #d1d5db; }
+    </style>
+</head>
+
+<body class="bg-tech-gray text-tech-black font-sans min-h-screen selection:bg-tech-purple selection:text-black">
+
+    <aside class="fixed left-0 top-0 h-full w-20 bg-white/95 backdrop-blur-md border-r border-gray-200 z-50 flex flex-col items-center py-6 hidden md:flex">
+        <a href="/index.html" class="mb-10 hover:opacity-80 transition-opacity"><img src="/assets/coreimg/logo.png" class="w-12 h-12 object-contain" alt="Logo"></a>
+      <nav class="flex-1 flex flex-col space-y-12 items-center justify-center w-full">
+            <a href="/index.html#profile" class="group relative w-full flex justify-center"><span class="writing-vertical-lr text-xs font-nav italic font-[650] tracking-widest text-gray-400 group-hover:text-black transition-colors rotate-180" style="writing-mode: vertical-rl;">PROFILE</span></a>
+            <a href="/gallery.html" class="group relative w-full flex justify-center"><span class="writing-vertical-lr text-xs font-nav italic font-[650] tracking-widest text-gray-400 group-hover:text-black transition-colors rotate-180" style="writing-mode: vertical-rl;">GALLERY</span></a>
+            <a href="/blog.html" class="group relative w-full flex justify-center"><span class="writing-vertical-lr text-xs font-nav italic font-[650] tracking-widest text-gray-400 group-hover:text-black transition-colors rotate-180" style="writing-mode: vertical-rl;">BLOG</span></a>
+            <a href="/store.html" id="desktop-store-link" class="group relative w-full flex justify-center"><span class="writing-vertical-lr text-xs font-nav italic font-[650] tracking-widest text-gray-400 group-hover:text-black transition-colors rotate-180" style="writing-mode: vertical-rl;">STORE</span></a>
+        </nav>
+        <div class="mt-auto mb-4 relative group">
+            <div id="langMenuDesktop" class="lang-menu absolute bottom-full left-0 mb-2 w-full bg-black text-white text-center py-2 rounded-sm shadow-xl flex flex-col gap-1">
+                <button onclick="switchLang('jp')" class="hover:text-tech-purple text-[10px] font-bold py-1">JP</button>
+                <button onclick="switchLang('en')" class="hover:text-tech-purple text-[10px] font-bold py-1">EN</button>
+                <button onclick="switchLang('zh')" class="hover:text-tech-purple text-[10px] font-bold py-1">ZH</button>
+            </div>
+            <button onclick="toggleDesktopLang()" class="w-10 h-10 border border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors">
+                <span id="currentLangDisplay" class="text-[10px] font-bold">JP</span>
+            </button>
+        </div>
+    </aside>
+
+    <header class="fixed top-0 left-0 w-full h-16 bg-white/95 backdrop-blur-md z-50 flex items-center justify-between px-6 md:hidden border-b border-gray-200">
+        <a href="/index.html"><img src="/assets/coreimg/logo.png" class="w-10 h-10 object-contain" alt="Logo"></a>
+        <button type="button" onclick="toggleMobileMenu()" aria-label="Menu" class="p-2 space-y-1.5 group"><div class="w-6 h-0.5 bg-black group-hover:bg-tech-purple"></div><div class="w-6 h-0.5 bg-black group-hover:bg-tech-purple"></div><div class="w-6 h-0.5 bg-black group-hover:bg-tech-purple"></div></button>
+    </header>
+
+    <div id="mobileMenu" class="fixed inset-0 bg-white z-40 transform translate-x-full transition-transform duration-300 md:hidden flex flex-col pt-24 px-8">
+        <nav class="flex flex-col space-y-8 text-2xl font-nav italic font-[650] tracking-widest">
+            <a href="/index.html" class="border-b border-gray-100 pb-2">HOME</a>
+            <a href="/index.html#profile" onclick="toggleMobileMenu()" class="border-b border-gray-100 pb-2">PROFILE</a>
+            <a href="/gallery.html" onclick="toggleMobileMenu()" class="border-b border-gray-100 pb-2">GALLERY</a>
+            <a href="/blog.html" class="border-b border-gray-100 pb-2">BLOG</a>
+            <a href="/store.html" id="mobile-store-link" class="border-b border-gray-100 pb-2">STORE</a>
+        </nav>
+        <div class="mt-auto mb-12 flex space-x-4">
+            <button onclick="switchLang('jp')" class="w-12 h-12 border border-black flex items-center justify-center font-bold">JP</button>
+            <button onclick="switchLang('en')" class="w-12 h-12 border border-black flex items-center justify-center font-bold">EN</button>
+            <button onclick="switchLang('zh')" class="w-12 h-12 border border-black flex items-center justify-center font-bold">ZH</button>
+        </div>
+    </div>
+
+    <div class="pl-0 md:pl-20 flex flex-col min-h-screen pt-16 md:pt-0">
+
+        <main class="flex-grow pb-16">
+            <div class="w-full py-8 px-6 md:px-12 relative overflow-hidden bg-cover bg-center" style="background-image: url('/assets/coreimg/topbg.jpg');">
+                <div class="absolute inset-0 bg-black/60 z-0"></div>
+                <div class="z-10 relative">
+                    <div class="bg-black text-white text-xs font-bold inline-block px-1 mb-1 font-tech tracking-wider">WARP MACHINA</div>
+                    <h1 class="text-4xl md:text-5xl font-bold font-tech tracking-tighter text-white">ALPHA DOWNLOAD</h1>
+                </div>
+            </div>
+
+            <div class="max-w-xl mx-auto px-6 pt-10">
+                <div class="relative">
+                    <div class="absolute -top-3 -left-3 w-6 h-6 border-t-2 border-l-2 border-tech-purple"></div>
+                    <div class="absolute -bottom-3 -right-3 w-6 h-6 border-b-2 border-r-2 border-tech-purple"></div>
+
+                    <div class="relative bg-white border border-gray-300">
+                        <div class="absolute top-0 right-0 bg-tech-purple text-black text-xs font-bold px-2 py-1 font-tech tracking-widest">C109</div>
+                        <div class="px-6 md:px-10 pt-10 pb-6 border-b border-gray-200">
+                            <img src="/assets/warpmachina/logo.png" width="762" height="303" class="w-full max-w-xs mx-auto h-auto" alt="WARP MACHINA - TACTICAL CARD GAME">
+                        </div>
+
+                        <div id="release-box" class="hidden bg-black text-white border-l-4 border-tech-purple px-6 md:px-10 py-4">
+                            <p class="text-xs text-gray-400 font-bold tracking-wider" data-t="releaseLabel"></p>
+                            <p id="release-date" class="text-lg sm:text-xl font-bold mt-1"></p>
+                        </div>
+
+                        <form id="code-form" class="px-6 md:px-10 py-8" novalidate>
+                            <p class="text-sm text-gray-600 leading-relaxed mb-6" data-t="lead"></p>
+                            <label for="code-input" class="block text-sm font-bold mb-2" data-t="codeLabel"></label>
+                            <input id="code-input" name="code" type="text" lang="en" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="XXX-XXX" aria-describedby="code-hint status-msg"
+                                class="w-full border border-black bg-tech-gray px-4 py-4 text-center text-3xl font-tech font-bold uppercase tracking-[0.2em] focus:outline-none focus:bg-white focus:ring-4 focus:ring-tech-purple transition">
+                            <p id="code-hint" class="text-xs text-gray-500 mt-2 mb-6" data-t="codeHint"></p>
+                            <button id="submit-btn" type="submit" class="w-full bg-black text-white py-4 font-bold tracking-wider hover:bg-tech-purple hover:text-black focus:outline-none focus-visible:ring-4 focus-visible:ring-tech-purple transition-colors disabled:opacity-50 disabled:cursor-not-allowed"></button>
+                            <div id="status-msg" role="status" aria-live="polite" class="hidden mt-6 border-l-4 p-4 text-sm leading-relaxed"></div>
+                        </form>
+
+                        <!-- Shown instead of the form when a valid code is entered before release -->
+                        <div id="wall" tabindex="-1" class="hidden px-6 md:px-10 py-10 text-center focus:outline-none">
+                            <p class="inline-block bg-tech-purple text-black text-xs font-bold px-3 py-1 mb-5" data-t="wallBadge"></p>
+                            <h2 class="text-2xl font-bold mb-4" data-t="wallTitle"></h2>
+                            <p id="wall-text" class="text-sm text-gray-600 leading-relaxed"></p>
+                            <p class="text-sm font-bold leading-relaxed mt-4" data-t="wallKeep"></p>
+                            <button id="wall-back" type="button" class="mt-8 text-sm font-bold underline decoration-tech-purple decoration-2 underline-offset-4 hover:text-gray-600" data-t="wallBack"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="mt-12 bg-white border border-gray-300 p-6 md:px-10 flex flex-col sm:flex-row sm:items-center gap-5">
+                    <div class="flex-1">
+                        <div class="flex items-center mb-2"><div class="w-2 h-6 bg-tech-purple mr-3"></div><h2 class="text-xl font-tech font-bold tracking-widest">DISCORD</h2></div>
+                        <p class="text-sm text-gray-600 leading-relaxed" data-t="discordText"></p>
+                    </div>
+                    <a id="discord-link" target="_blank" rel="noopener noreferrer" class="group shrink-0 inline-flex items-center justify-center gap-2 border border-black px-5 py-3 text-sm font-bold hover:bg-black hover:text-white transition-colors">
+                        <img src="/assets/coreimg/sns-discord.png" class="w-6 h-6 object-contain group-hover:invert transition-all" alt="">
+                        <span data-t="discordButton"></span>
+                    </a>
+                </section>
+
+                <ul class="mt-10 space-y-3 text-xs text-gray-600 leading-relaxed list-none">
+                    <li class="border-l-2 border-tech-purple pl-3" data-t="notePc"></li>
+                    <li class="border-l-2 border-tech-purple pl-3" data-t="noteSize"></li>
+                    <li class="border-l-2 border-tech-purple pl-3" data-t="notePrivacy"></li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="bg-black text-white py-12 px-6 border-t-4 border-tech-purple mt-auto">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0"><h2 class="text-2xl font-tech font-bold">STARYUME WEB</h2><p class="text-xs text-gray-500 font-mono mt-1">SYSTEM ONLINE // ALL RIGHTS RESERVED 2026</p></div>
+                <div class="flex space-x-6 text-sm font-tech tracking-widest"><a href="https://x.com/staryume" target="_blank" rel="noopener noreferrer" class="hover:text-tech-purple transition-colors">X</a><a href="https://pixiv.me/staryume" target="_blank" rel="noopener noreferrer" class="hover:text-tech-purple transition-colors">PIXIV</a><a href="mailto:staryume@me.com" class="hover:text-tech-purple transition-colors">MAIL</a></div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        const IS_LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+        const WORKER_URL = IS_LOCAL ? 'http://127.0.0.1:8787' : 'https://warp-machina-download.staryume.workers.dev';
+
+        // Replace with an invite made from the Warp Machina channel to land people there directly.
+        const DISCORD_URL = 'https://discord.gg/staryume';
+
+        // Error keys match the errorCode values sent by the Worker.
+        const COPY = {
+            jp: {
+                lead: 'コミックマーケット109で配布したコード用紙に記載の6文字のコードを入力すると、「Warp Machina」アルファ版をダウンロードできます。',
+                codeLabel: 'ダウンロードコード',
+                codeHint: '大文字・小文字は区別しません。ハイフンは省略できます。',
+                download: 'ダウンロード',
+                checking: 'コードを確認しています…',
+                started: 'コードを確認しました。ダウンロードを開始します。',
+                manual: '始まらない場合はこちら',
+                releaseLabel: 'ダウンロード開始日時',
+                releaseTba: '後日お知らせします',
+                timeZone: '{date}（日本時間）',
+                check: 'コードを確認',
+                wallBadge: 'コード確認済み',
+                wallTitle: 'ゲームは公開準備中です',
+                waiting: 'コードは有効ですが、まだダウンロードできません。{date}以降に、このページでもう一度コードを入力してください。',
+                waitingTba: 'コードは有効ですが、まだダウンロードできません。公開日は後日お知らせします。',
+                wallKeep: 'コードはそのまま使えます。用紙を大切に保管してください。',
+                wallBack: '別のコードを確認する',
+                discordText: 'サーバーに参加して、Warp Machinaチャンネルで感想や質問をお寄せください。',
+                discordButton: 'Discordに参加',
+                notePc: 'パソコン用のゲームです。スマートフォンではなく、遊ぶパソコンでこのページを開いてください。',
+                noteSize: 'ファイルは約1GBです。Wi-Fiなど安定した回線をご利用ください。中断しても、24時間以内なら同じリンクから再開できます。',
+                notePrivacy: '不正利用の確認のため、コードの使用日時とIPアドレスを記録します。',
+                errors: {
+                    emptyCode: '6文字のコードを入力してください。',
+                    invalidCode: 'コードが見つかりません。用紙の表記を確認して、もう一度入力してください。',
+                    blockedCode: 'このコードは使用できません。',
+                    limitReached: 'このコードはダウンロード回数の上限に達しました。',
+                    rateLimited: '入力の失敗が続いたため、一時的に制限しています。約{minutes}分後にもう一度お試しください。',
+                    tokenExpired: 'ダウンロードリンクの有効期限が切れました。もう一度コードを入力してください。',
+                    fileUnavailable: '現在ファイルをダウンロードできません。しばらくしてからもう一度お試しください。',
+                    notReleased: 'ダウンロードはまだ始まっていません。開始日時になってから、もう一度お試しください。',
+                    serverError: '接続できませんでした。しばらくしてからもう一度お試しください。',
+                },
+            },
+            en: {
+                lead: 'Enter the 6-character code from your Comic Market 109 slip to download the Warp Machina alpha.',
+                codeLabel: 'Download code',
+                codeHint: 'Upper or lower case both work. You can leave out the hyphen.',
+                download: 'Download',
+                checking: 'Checking your code…',
+                started: 'Code accepted. Your download is starting.',
+                manual: 'Not starting? Click here',
+                releaseLabel: 'Download opens',
+                releaseTba: 'Date to be announced',
+                timeZone: '{date} (Japan time)',
+                check: 'Check code',
+                wallBadge: 'Code accepted',
+                wallTitle: 'The game is not ready yet',
+                waiting: 'Your code is valid, but you cannot download the game yet. Come back and enter it again after {date}.',
+                waitingTba: 'Your code is valid, but you cannot download the game yet. We will announce the release date.',
+                wallKeep: 'Your code has not been used up. Keep your slip safe.',
+                wallBack: 'Check another code',
+                discordText: 'Join the server and use the Warp Machina channel to chat about the game or ask questions.',
+                discordButton: 'Join Discord',
+                notePc: 'This game runs on a computer. Open this page on the computer you will play on, not on your phone.',
+                noteSize: 'The file is about 1 GB, so use Wi-Fi or another stable connection. If it stops, you can resume from the same link within 24 hours.',
+                notePrivacy: 'We record when each code is used and the IP address, to check for misuse.',
+                errors: {
+                    emptyCode: 'Enter your 6-character code.',
+                    invalidCode: 'We could not find that code. Check your slip and try again.',
+                    blockedCode: 'This code cannot be used.',
+                    limitReached: 'This code has reached its download limit.',
+                    rateLimited: 'Too many incorrect codes. Try again in about {minutes} min.',
+                    tokenExpired: 'That download link has expired. Enter your code again.',
+                    fileUnavailable: 'The file is not available right now. Please try again later.',
+                    notReleased: 'The download is not open yet. Please come back when it opens.',
+                    serverError: 'We could not connect. Please try again in a moment.',
+                },
+            },
+            zh: {
+                lead: '輸入 Comic Market 109 代碼紙條上的 6 位代碼，即可下載《Warp Machina》Alpha 版。',
+                codeLabel: '下載代碼',
+                codeHint: '不分大小寫，可省略連字號。',
+                download: '下載',
+                checking: '正在確認代碼…',
+                started: '代碼正確，即將開始下載。',
+                manual: '沒有開始下載？請按這裡',
+                releaseLabel: '開放下載時間',
+                releaseTba: '日期稍後公布',
+                timeZone: '{date}（日本時間）',
+                check: '確認代碼',
+                wallBadge: '代碼已確認',
+                wallTitle: '遊戲仍在準備中',
+                waiting: '代碼有效，但目前尚未開放下載。請於{date}後回到此頁面，再次輸入代碼。',
+                waitingTba: '代碼有效，但目前尚未開放下載。開放日期將稍後公布。',
+                wallKeep: '代碼尚未使用，請妥善保管紙條。',
+                wallBack: '確認其他代碼',
+                discordText: '加入伺服器，到 Warp Machina 頻道討論遊戲或提出問題。',
+                discordButton: '加入 Discord',
+                notePc: '本遊戲為電腦版。請用要遊玩的電腦開啟此頁面，不要使用手機。',
+                noteSize: '檔案約 1 GB，請使用 Wi-Fi 等穩定的網路。如下載中斷，24 小時內可從同一連結繼續。',
+                notePrivacy: '為防止濫用，我們會記錄代碼的使用時間及 IP 位址。',
+                errors: {
+                    emptyCode: '請輸入 6 位代碼。',
+                    invalidCode: '找不到此代碼。請核對紙條後再試一次。',
+                    blockedCode: '此代碼無法使用。',
+                    limitReached: '此代碼已達下載次數上限。',
+                    rateLimited: '輸入錯誤次數過多，請約 {minutes} 分鐘後再試。',
+                    tokenExpired: '下載連結已過期，請重新輸入代碼。',
+                    fileUnavailable: '目前無法下載檔案，請稍後再試。',
+                    notReleased: '尚未開放下載，請於開放後再試。',
+                    serverError: '無法連線，請稍後再試。',
+                },
+            },
+        };
+
+        const params = new URLSearchParams(location.search);
+        const form = document.getElementById('code-form');
+        const input = document.getElementById('code-input');
+        const btn = document.getElementById('submit-btn');
+        const msg = document.getElementById('status-msg');
+        const wall = document.getElementById('wall');
+
+        let currentLang = [params.get('lang'), localStorage.getItem('siteLang')].find(l => Object.hasOwn(COPY, l || '')) || 'jp';
+        let busy = false;
+        let result = null; // { error, retryAfter }, { waiting } or { href }
+        let release = { released: true, releaseAt: null }; // the Worker holds the real date
+
+        function releaseDate() {
+            const locale = { jp: 'ja-JP', en: 'en-US', zh: 'zh-TW' }[currentLang];
+            const date = new Date(release.releaseAt).toLocaleString(locale, {
+                timeZone: 'Asia/Tokyo', month: 'long', day: 'numeric', weekday: 'short',
+                hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+            });
+            return COPY[currentLang].timeZone.replace('{date}', date);
+        }
+
+        function render() {
+            const t = COPY[currentLang];
+            document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
+            btn.disabled = busy;
+            btn.textContent = busy ? t.checking : release.released ? t.download : t.check;
+            document.getElementById('release-box').classList.toggle('hidden', release.released);
+            document.getElementById('release-date').textContent = release.releaseAt ? releaseDate() : t.releaseTba;
+
+            const waiting = Boolean(result && result.waiting);
+            form.classList.toggle('hidden', waiting);
+            wall.classList.toggle('hidden', !waiting);
+            document.getElementById('wall-text').textContent = release.releaseAt ? t.waiting.replace('{date}', releaseDate()) : t.waitingTba;
+
+            msg.classList.toggle('hidden', !result);
+            input.setAttribute('aria-invalid', String(Boolean(result && result.error)));
+            if (!result) { msg.textContent = ''; return; }
+            ['border-red-500', 'bg-red-50', 'text-red-800'].forEach(c => msg.classList.toggle(c, Boolean(result.error)));
+            ['border-tech-purple', 'bg-gray-100'].forEach(c => msg.classList.toggle(c, !result.error));
+            if (result.error) {
+                const minutes = Math.max(1, Math.ceil((result.retryAfter || 3600) / 60));
+                msg.textContent = (t.errors[result.error] || t.errors.serverError).replace('{minutes}', minutes);
+            } else if (result.href) {
+                const link = document.createElement('a');
+                link.href = result.href;
+                link.textContent = t.manual;
+                link.className = 'block mt-2 font-bold underline decoration-tech-purple decoration-2 underline-offset-4';
+                msg.replaceChildren(t.started, link);
+            }
+        }
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (busy) return;
+            // NFKC turns full-width letters from a Japanese or Chinese keyboard into plain ones.
+            const code = input.value.normalize('NFKC').trim();
+            if (!code) { result = { error: 'emptyCode' }; render(); input.focus(); return; }
+
+            busy = true; result = null; render();
+            try {
+                const res = await fetch(WORKER_URL + '/api/redeem', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code }),
+                });
+                const data = await res.json();
+                if (data.errorCode === 'notReleased') release = { released: false, releaseAt: data.releaseAt };
+                else if (res.ok) release = { released: true, releaseAt: null };
+                result = data.errorCode === 'notReleased' ? { waiting: true }
+                    : res.ok && data.downloadUrl ? { href: new URL(data.downloadUrl, WORKER_URL).href }
+                    : { error: data.errorCode || 'serverError', retryAfter: data.retryAfter };
+            } catch (err) {
+                result = { error: 'serverError' };
+            }
+            busy = false; render();
+            if (result.waiting) wall.focus();
+            else msg.scrollIntoView({ block: 'nearest' });
+            if (result.href) location.assign(result.href);
+        });
+
+        function switchLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('siteLang', lang);
+            document.documentElement.lang = lang === 'en' ? 'en' : lang === 'zh' ? 'zh-Hant' : 'ja';
+            document.getElementById('currentLangDisplay').innerText = lang.toUpperCase();
+            const storeLink = lang === 'jp' ? '/store.html?region=JP' : lang === 'en' ? '/store.html?region=GL' : '/store.html';
+            document.getElementById('desktop-store-link').href = storeLink;
+            document.getElementById('mobile-store-link').href = storeLink;
+            document.getElementById('langMenuDesktop').classList.remove('open');
+            render();
+        }
+
+        function toggleDesktopLang() { document.getElementById('langMenuDesktop').classList.toggle('open'); }
+        function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('translate-x-full'); }
+
+        // The Worker sends failed downloads back here as ?error=<key>&retry=<seconds>.
+        if (params.has('error')) {
+            result = { error: params.get('error'), retryAfter: Number(params.get('retry')) || 0 };
+            history.replaceState(null, '', location.pathname);
+        }
+        document.getElementById('wall-back').addEventListener('click', () => {
+            result = null; input.value = ''; render(); input.focus();
+        });
+        document.getElementById('discord-link').href = DISCORD_URL;
+        switchLang(currentLang);
+        fetch(WORKER_URL + '/api/status')
+            .then(res => res.json())
+            .then(data => { release = data; render(); })
+            .catch(() => {}); // entering a code still reports the release date
+    </script>
+</body>
+</html>
