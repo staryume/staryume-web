@@ -2844,5 +2844,399 @@ const eventCatalog = {
             ],
             "jp": null
         }
+    },
+    "c109": {
+        "id": "c109",
+        "title": {
+            "jp": "C109 お品書き",
+            "en": "Comic Market 109 Merch",
+            "zh": "C109 販售物情報"
+        },
+        "meta": {
+            "event": "COMIC MARKET 109",
+            "booth": {
+                "jp": "2日目(水) 東 ア-51ab ／ 3日目(木) 東 ク-45ab",
+                "en": "Day 2 (Wed) East ア-51ab / Day 3 (Thu) East ク-45ab",
+                "zh": "第2日（三）東 ア-51ab ／ 第3日（四）東 ク-45ab"
+            },
+            "dates": "2026/12"
+        },
+        "defaultCta": {
+            "label": {
+                "jp": "BOOTHで購入",
+                "en": "Buy on BOOTH",
+                "zh": "前往 BOOTH 購買"
+            },
+            "url": "https://staryume.booth.pm",
+            "external": true,
+            "boothUrl": "https://staryume.booth.pm",
+            "storeUrl": "store.html",
+            "storeRegion": "TW"
+        },
+        "menuImages": [
+            {
+                "id": "page1",
+                "src": "./blog/20261229/c109pricelist.jpg",
+                "label": {
+                    "jp": "お品書き",
+                    "en": "Menu",
+                    "zh": "價目表"
+                },
+                "hotspots": [
+                    { "productId": "c109-set", "coords": [2.0, 12.6, 95.5, 42.1] },
+                    { "productId": "sleeve-harpie", "coords": [2.7, 55.9, 20.0, 20.9] },
+                    { "productId": "sleeve-raye-moon", "coords": [22.7, 55.9, 20.0, 20.9] },
+                    { "productId": "sleeve-senet", "coords": [42.7, 55.9, 20.0, 20.9] },
+                    { "productId": "box-storage-single", "coords": [63.1, 55.9, 34.5, 20.9] },
+                    { "productId": "sleeve-gagaga", "coords": [2.0, 77.8, 23.5, 20.9] },
+                    { "productId": "sleeve-dmg-2026", "coords": [25.5, 77.8, 23.4, 20.9] },
+                    { "productId": "deckcase-bmg", "coords": [50.7, 77.8, 23.5, 20.9] },
+                    { "productId": "deckcase-harpie", "coords": [74.2, 77.8, 23.5, 20.9] }
+                ]
+            }
+        ],
+        "productOrder": [
+            "c109-set",
+            "sleeve-harpie",
+            "sleeve-raye-moon",
+            "sleeve-senet",
+            "box-storage-single",
+            "sleeve-gagaga",
+            "sleeve-dmg-2026",
+            "deckcase-bmg",
+            "deckcase-harpie"
+        ],
+        "products": {
+            "c109-set": {
+                "id": "c109-set",
+                "category": "set",
+                "isNew": true,
+                "title": {
+                    "jp": "C109 セット",
+                    "en": "C109 Set",
+                    "zh": "C109 套組"
+                },
+                "price": { "jp": "¥2,500", "en": "¥2,500", "zh": "¥2,500" },
+                "specs": {
+                    "jp": "新刊＋バッグ＋DREAM BOX＋キーホルダー＋オリカ＋α体験版",
+                    "en": "Book, bag, DREAM BOX, keyholder, original cards, alpha trial",
+                    "zh": "新刊＋提袋＋DREAM BOX＋鑰匙扣＋自製卡＋α體驗版"
+                },
+                "desc": {
+                    "jp": "C109セット。<br>① 新刊 - Overlay Magic Color 5（プレビュー版）（フルカラー B5 折本）<br>② 透明フィルムバッグ（30×40×10 cm）<br>③ ストレージボックス DREAM BOX 2027<br>④ アクリルキーホルダー（台座付属）<br>⑤ オマケオリカ×2（カード台紙付属）<br>⑥ オリジナルカードゲーム「ワープ・マキナ」α体験版<br>※オリカのレアリティ（UR / PSE / GMR）はランダムでの封入となります",
+                    "en": "C109 set.<br>① New book — Overlay Magic Color 5 (preview edition), full color, B5, saddle-stitched<br>② Clear film bag (30×40×10 cm)<br>③ Storage box DREAM BOX 2027<br>④ Acrylic keyholder (stand included)<br>⑤ Bonus original cards ×2 (card mount included)<br>⑥ Original card game “Warp Machina” alpha trial<br>Original-card rarity (UR / PSE / GMR) is packed at random.",
+                    "zh": "C109 套組。<br>① 新刊 - Overlay Magic Color 5（預覽版）（全彩 B5 折本）<br>② 透明膠膜提袋（30×40×10 cm）<br>③ 收納盒 DREAM BOX 2027<br>④ 亞克力鑰匙扣（附底座）<br>⑤ 特典自製卡×2（附卡片台紙）<br>⑥ 原創卡牌遊戲「Warp Machina」α 體驗版<br>※自製卡稀有度（UR / PSE / GMR）為隨機封入"
+                },
+                "gallery": ["./blog/20261229/products/c109-set/01.jpg"],
+                "pages": [],
+                "thumb": "./blog/20261229/products/c109-set/01.jpg",
+                "cta": { "enabled": false, "urlOverride": null, "label": null }
+            },
+            "sleeve-harpie": {
+                "id": "sleeve-harpie",
+                "category": "sleeve",
+                "isNew": true,
+                "title": {
+                    "jp": "新作スリーブ ハーピー・レディ",
+                    "en": "Sleeves — Harpie Lady",
+                    "zh": "新作卡套 鷹身女郎"
+                },
+                "price": { "jp": "¥1,400", "en": "¥1,400", "zh": "¥1,400" },
+                "specs": {
+                    "jp": "ミニサイズ／60枚入り",
+                    "en": "Mini size / 60 pcs",
+                    "zh": "迷你尺寸／60入"
+                },
+                "desc": {
+                    "jp": "新作カードスリーブ。ハーピー・レディ。<br>ミニサイズ／60枚入り。",
+                    "en": "New card sleeves featuring Harpie Lady.<br>Mini size, 60 pieces.",
+                    "zh": "新作卡套。鷹身女郎。<br>迷你尺寸，每包 60 入。"
+                },
+                "gallery": ["./blog/20261229/products/sleeve-harpie/01.jpg"],
+                "pages": [],
+                "thumb": "./blog/20261229/products/sleeve-harpie/01.jpg",
+                "cta": { "enabled": false, "urlOverride": null, "label": null }
+            },
+            "sleeve-raye-moon": {
+                "id": "sleeve-raye-moon",
+                "category": "sleeve",
+                "isNew": true,
+                "title": {
+                    "jp": "新作スリーブ レイズ・ムーン",
+                    "en": "Sleeves — Raye Moon",
+                    "zh": "新作卡套 雷茲・月"
+                },
+                "price": { "jp": "¥1,400", "en": "¥1,400", "zh": "¥1,400" },
+                "specs": {
+                    "jp": "ミニサイズ／60枚入り",
+                    "en": "Mini size / 60 pcs",
+                    "zh": "迷你尺寸／60入"
+                },
+                "desc": {
+                    "jp": "新作カードスリーブ。レイズ・ムーン。<br>ミニサイズ／60枚入り。",
+                    "en": "New card sleeves featuring Raye Moon.<br>Mini size, 60 pieces.",
+                    "zh": "新作卡套。雷茲・月。<br>迷你尺寸，每包 60 入。"
+                },
+                "gallery": ["./blog/20261229/products/sleeve-raye-moon/01.jpg"],
+                "pages": [],
+                "thumb": "./blog/20261229/products/sleeve-raye-moon/01.jpg",
+                "cta": { "enabled": false, "urlOverride": null, "label": null }
+            },
+            "sleeve-senet": {
+                "id": "sleeve-senet",
+                "category": "sleeve",
+                "isNew": true,
+                "title": {
+                    "jp": "新作スリーブ セネト",
+                    "en": "Sleeves — Senet",
+                    "zh": "新作卡套 塞內特"
+                },
+                "price": { "jp": "¥1,400", "en": "¥1,400", "zh": "¥1,400" },
+                "specs": {
+                    "jp": "ミニサイズ／60枚入り",
+                    "en": "Mini size / 60 pcs",
+                    "zh": "迷你尺寸／60入"
+                },
+                "desc": {
+                    "jp": "新作カードスリーブ。セネト。<br>ミニサイズ／60枚入り。",
+                    "en": "New card sleeves featuring Senet.<br>Mini size, 60 pieces.",
+                    "zh": "新作卡套。塞內特。<br>迷你尺寸，每包 60 入。"
+                },
+                "gallery": ["./blog/20261229/products/sleeve-senet/01.jpg"],
+                "pages": [],
+                "thumb": "./blog/20261229/products/sleeve-senet/01.jpg",
+                "cta": { "enabled": false, "urlOverride": null, "label": null }
+            },
+            "box-storage-single": {
+                "id": "box-storage-single",
+                "category": "goods",
+                "isNew": true,
+                "title": {
+                    "jp": "大型ストレージボックス（単品）",
+                    "en": "Large Storage Box (single)",
+                    "zh": "大型收納盒（單售）"
+                },
+                "price": { "jp": "¥1,500", "en": "¥1,500", "zh": "¥1,500" },
+                "specs": {
+                    "jp": "21×33×8 cm",
+                    "en": "21×33×8 cm",
+                    "zh": "21×33×8 cm"
+                },
+                "desc": {
+                    "jp": "大型ストレージボックスの単品販売。<br>サイズ：21×33×8 cm。<br>セット内の DREAM BOX 2027 とは別売りです。",
+                    "en": "Large storage box sold on its own.<br>Size: 21×33×8 cm.<br>Sold separately from the DREAM BOX 2027 inside the C109 set.",
+                    "zh": "大型收納盒單售。<br>尺寸：21×33×8 cm。<br>與套組內的 DREAM BOX 2027 分開販售。"
+                },
+                "gallery": ["./blog/20261229/products/box-storage-single/01.jpg"],
+                "pages": [],
+                "thumb": "./blog/20261229/products/box-storage-single/01.jpg",
+                "cta": { "enabled": false, "urlOverride": null, "label": null }
+            },
+            "sleeve-gagaga": {
+                "id": "sleeve-gagaga",
+                "category": "sleeve",
+                "isNew": true,
+                "title": {
+                    "jp": "新作スリーブ ガガガガール",
+                    "en": "Sleeves — Gagaga Girl",
+                    "zh": "新作卡套 我我我女孩"
+                },
+                "price": { "jp": "¥1,400", "en": "¥1,400", "zh": "¥1,400" },
+                "specs": {
+                    "jp": "ミニサイズ／60枚入り",
+                    "en": "Mini size / 60 pcs",
+                    "zh": "迷你尺寸／60入"
+                },
+                "desc": {
+                    "jp": "新作カードスリーブ。ガガガガール。<br>ミニサイズ／60枚入り。",
+                    "en": "New card sleeves featuring Gagaga Girl.<br>Mini size, 60 pieces.",
+                    "zh": "新作卡套。我我我女孩。<br>迷你尺寸，每包 60 入。"
+                },
+                "gallery": ["./blog/20260719/products/sleeve-gagaga/01.jpg"],
+                "pages": [],
+                "thumb": "./blog/20260719/products/sleeve-gagaga/01.jpg",
+                "cta": { "enabled": false, "urlOverride": null, "label": null }
+            },
+            "sleeve-dmg-2026": {
+                "id": "sleeve-dmg-2026",
+                "category": "sleeve",
+                "isNew": true,
+                "title": {
+                    "jp": "新作スリーブ ブラック・マジシャン・ガール（ver. 2026）",
+                    "en": "Sleeves — Dark Magician Girl (ver. 2026)",
+                    "zh": "新作卡套 黑魔導女孩（ver. 2026）"
+                },
+                "price": { "jp": "¥1,400", "en": "¥1,400", "zh": "¥1,400" },
+                "specs": {
+                    "jp": "ミニサイズ／60枚入り",
+                    "en": "Mini size / 60 pcs",
+                    "zh": "迷你尺寸／60入"
+                },
+                "desc": {
+                    "jp": "新作カードスリーブ。ブラック・マジシャン・ガール（ver. 2026）。<br>ミニサイズ／60枚入り。",
+                    "en": "New card sleeves featuring Dark Magician Girl (ver. 2026).<br>Mini size, 60 pieces.",
+                    "zh": "新作卡套。黑魔導女孩（ver. 2026）。<br>迷你尺寸，每包 60 入。"
+                },
+                "gallery": ["./blog/20260719/products/sleeve-dmg-2026/01.jpg"],
+                "pages": [],
+                "thumb": "./blog/20260719/products/sleeve-dmg-2026/01.jpg",
+                "cta": { "enabled": false, "urlOverride": null, "label": null }
+            },
+            "deckcase-bmg": {
+                "id": "deckcase-bmg",
+                "category": "goods",
+                "isNew": false,
+                "title": {
+                    "jp": "マグネットデッキケース ブラック・マジシャン・ガール（再販）",
+                    "en": "Magnet Deck Case — Dark Magician Girl (reprint)",
+                    "zh": "磁吸牌盒 黑魔導女孩（再版）"
+                },
+                "price": { "jp": "¥4,000", "en": "¥4,000", "zh": "¥4,000" },
+                "specs": {
+                    "jp": "マグネット式デッキケース／再販",
+                    "en": "Magnetic deck case / reprint",
+                    "zh": "磁吸牌盒／再版"
+                },
+                "desc": {
+                    "jp": "マグネットデッキケース。ブラック・マジシャン・ガール（再販）。",
+                    "en": "Magnetic deck case featuring Dark Magician Girl. Reprint.",
+                    "zh": "磁吸牌盒。黑魔導女孩（再版）。"
+                },
+                "gallery": [
+                    "./blog/20260719/products/goods-deckbox/01.jpg",
+                    "./blog/20260719/products/goods-deckbox/02.jpg",
+                    "./blog/20260719/products/goods-deckbox/03.jpg",
+                    "./blog/20260719/products/goods-deckbox/04.jpg",
+                    "./blog/20260719/products/goods-deckbox/05.jpg",
+                    "./blog/20260719/products/goods-deckbox/06.jpg"
+                ],
+                "pages": [],
+                "thumb": "./blog/20260719/products/goods-deckbox/01.jpg",
+                "cta": { "enabled": false, "urlOverride": null, "label": null }
+            },
+            "deckcase-harpie": {
+                "id": "deckcase-harpie",
+                "category": "goods",
+                "isNew": true,
+                "title": {
+                    "jp": "マグネットデッキケース ハーピー・レディ（新作）",
+                    "en": "Magnet Deck Case — Harpie Lady (new)",
+                    "zh": "磁吸牌盒 鷹身女郎（新作）"
+                },
+                "price": { "jp": "¥4,000", "en": "¥4,000", "zh": "¥4,000" },
+                "specs": {
+                    "jp": "マグネット式デッキケース／新作",
+                    "en": "Magnetic deck case / new",
+                    "zh": "磁吸牌盒／新作"
+                },
+                "desc": {
+                    "jp": "新作マグネットデッキケース。ハーピー・レディ。",
+                    "en": "New magnetic deck case featuring Harpie Lady.",
+                    "zh": "新作磁吸牌盒。鷹身女郎。"
+                },
+                "gallery": ["./blog/20261229/products/deckcase-harpie/01.jpg"],
+                "pages": [],
+                "thumb": "./blog/20261229/products/deckcase-harpie/01.jpg",
+                "cta": { "enabled": false, "urlOverride": null, "label": null }
+            }
+        },
+        "afterShowcase": {
+            "jp": [
+                {
+                    "id": "fanbox-perk",
+                    "title": "FANBOX メンバー特典",
+                    "body": "FANBOX で <strong>月額 1,000円以上</strong> ご支援いただいているメンバーの方は、イベント会場で加入証明（スマートフォン画面など）をご提示いただくと、下記のFANBOX限定 PRカードをプレゼントいたします。<br><br>※お一人様1枚まで／数量に限りがある場合がございます。<br>※加入プラン・表示名が確認できる状態でご提示ください。",
+                    "images": [
+                        {
+                            "src": "./blog/20260719/extras/fanbox-pr-card.jpg",
+                            "alt": "FANBOX限定 PRカード（月額1,000円以上特典）",
+                            "caption": ""
+                        }
+                    ]
+                },
+                {
+                    "id": "poster-janken",
+                    "title": "恒例のサークルポスタージャンケン大会",
+                    "body": "今回のC109イベント用サークルポスター（ブラマジガール）を、ジャンケン大会の勝者の方にプレゼントします！<br><br><strong>日時：</strong>各日 15:00頃〜（進行により前後する場合があります）<br><strong>場所：</strong>「星夢亭」ブース<br>　・2日目(水)　東 ア-51ab<br>　・3日目(木)　東 ク-45ab<br><br>ポスターを希望される方が複数いらっしゃった場合は、ジャンケンで勝者の方に無料でお渡しします。<br><br>※ブース前の案内もあわせてご確認ください。",
+                    "images": [
+                        {
+                            "src": "./blog/20260719/extras/event-poster-janken.jpg",
+                            "alt": "C109 サークルポスター（ブラマジガール／ジャンケン景品）",
+                            "caption": ""
+                        }
+                    ]
+                },
+                {
+                    "id": "warp-machina-demo",
+                    "title": "オリジナルカードゲーム「ワープ・マキナ」試遊",
+                    "body": "C109会場では、星夢亭ブースとは別のサークルブースで『ワープ・マキナ』の試遊ができます。<br><br>セットに入っているα体験版とは別に、会場で実際にプレイできます。<br><br><strong>ブース：</strong>（ブース番号は後日発表）",
+                    "images": []
+                }
+            ],
+            "en": [
+                {
+                    "id": "fanbox-perk",
+                    "title": "FANBOX member gift",
+                    "body": "FANBOX members on a plan of <strong>¥1,000 / month or more</strong> can receive the FANBOX-only PR card below by showing proof of membership (for example, the phone screen) at the booth.<br><br>One card per person. Quantity is limited.<br>Please show a screen where the plan and display name can be confirmed.",
+                    "images": [
+                        {
+                            "src": "./blog/20260719/extras/fanbox-pr-card.jpg",
+                            "alt": "FANBOX-only PR card (¥1,000/month and above)",
+                            "caption": ""
+                        }
+                    ]
+                },
+                {
+                    "id": "poster-janken",
+                    "title": "Circle poster rock-paper-scissors",
+                    "body": "The C109 circle poster (Dark Magician Girl) goes to the winner of rock-paper-scissors!<br><br><strong>Time:</strong> around 15:00 each day (may shift with the schedule)<br><strong>Place:</strong> the Hoshiyumetei booth<br>・Day 2 (Wed) East ア-51ab<br>・Day 3 (Thu) East ク-45ab<br><br>If more than one person wants the poster, we play rock-paper-scissors and the winner receives it free.<br><br>Please also check the sign at the booth.",
+                    "images": [
+                        {
+                            "src": "./blog/20260719/extras/event-poster-janken.jpg",
+                            "alt": "C109 circle poster (Dark Magician Girl, rock-paper-scissors prize)",
+                            "caption": ""
+                        }
+                    ]
+                },
+                {
+                    "id": "warp-machina-demo",
+                    "title": "Warp Machina demo",
+                    "body": "At Comic Market 109 you can try <strong>Warp Machina</strong> at a second circle booth, separate from the Hoshiyumetei booth.<br><br>This playable demo is in addition to the alpha trial packed in the C109 set.<br><br><strong>Booth:</strong> (booth number will be announced later)",
+                    "images": []
+                }
+            ],
+            "zh": [
+                {
+                    "id": "fanbox-perk",
+                    "title": "FANBOX 會員特典",
+                    "body": "在 FANBOX 以<strong>每月 1,000 日圓以上</strong>方案支持的會員，於會場出示加入證明（例如手機畫面），即可獲贈下方的 FANBOX 限定 PR 卡。<br><br>每人限一張，數量有限。<br>請出示可以確認方案與顯示名稱的畫面。",
+                    "images": [
+                        {
+                            "src": "./blog/20260719/extras/fanbox-pr-card.jpg",
+                            "alt": "FANBOX 限定 PR 卡（每月 1,000 日圓以上特典）",
+                            "caption": ""
+                        }
+                    ]
+                },
+                {
+                    "id": "poster-janken",
+                    "title": "慣例的社團海報猜拳大會",
+                    "body": "這次 C109 的社團海報（黑魔導女孩）會送給猜拳的贏家！<br><br><strong>時間：</strong>各日約 15:00 開始（可能依現場進度調整）<br><strong>地點：</strong>「星夢亭」攤位<br>・第2日（三）東 ア-51ab<br>・第3日（四）東 ク-45ab<br><br>如果同時有多位想要海報，就用猜拳決定，贏家免費獲得。<br><br>也請一併看攤位前的說明。",
+                    "images": [
+                        {
+                            "src": "./blog/20260719/extras/event-poster-janken.jpg",
+                            "alt": "C109 社團海報（黑魔導女孩／猜拳獎品）",
+                            "caption": ""
+                        }
+                    ]
+                },
+                {
+                    "id": "warp-machina-demo",
+                    "title": "Warp Machina 試玩",
+                    "body": "C109 會場中，可以在星夢亭攤位以外的另一個社團攤位試玩《Warp Machina》。<br><br>這是現場可玩的試玩，和套組內附的 α 體驗版是分開的。<br><br><strong>攤位：</strong>（攤位編號稍後公布）",
+                    "images": []
+                }
+            ]
+        }
     }
 };

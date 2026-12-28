@@ -160,6 +160,28 @@ const siteData = {
                 "en": true,
                 "zh": true
             }
+        },
+        {
+            "id": 9,
+            "tag": "NEWS",
+            "date": "2026/12/29",
+            "img": "./blog/20261229/c109pricelist.jpg",
+            "eventId": "c109",
+            "title": {
+                "jp": "C109お品書き",
+                "en": "C109 Product Info",
+                "zh": "C109 販售物情報"
+            },
+            "content": {
+                "jp": "## C109 お品書き\n\nお久しぶりです! C109のお品書きを公開いたします。\n<br>\nお品書き画像上の商品をタップ／クリックすると詳細を確認できます。\n<br><br>\nコミックマーケット109でお待ちしております！\n<br>\n<strong>配置：</strong>2日目(水) 東 ア-51ab ／ 3日目(木) 東 ク-45ab\n<br>\n<strong>最終更新：</strong> 2026/12/29",
+                "en": "## C109 Product Info\n\nThe C109 menu is up.\n<br>\nTap or click a product on the image below for details.\n<br><br>\nSee you at Comic Market 109!\n<br>\n<strong>Booth:</strong> Day 2 (Wed) East ア-51ab / Day 3 (Thu) East ク-45ab\n<br>\n<strong>Last update:</strong> 2026/12/29",
+                "zh": "## C109 販售物情報\n\nC109 的販售物情報公開了。\n<br>\n點擊下方價目表上的商品即可查看詳細資訊。\n<br><br>\nComic Market 109 現場等你！\n<br>\n<strong>攤位：</strong>第2日（三）東 ア-51ab ／ 第3日（四）東 ク-45ab\n<br>\n<strong>最終更新：</strong> 2026/12/29"
+            },
+            "langs": {
+                "jp": true,
+                "en": true,
+                "zh": true
+            }
         }
     ],
     "gallery": [
