@@ -2876,7 +2876,7 @@ const eventCatalog = {
         "menuImages": [
             {
                 "id": "page1",
-                "src": "./blog/20261229/c109pricelist.jpg",
+                "src": "./blog/20261229/c109pricelist.jpg?v=20261229d",
                 "label": {
                     "jp": "お品書き",
                     "en": "Menu",
@@ -2928,7 +2928,7 @@ const eventCatalog = {
                     "zh": "C109 套組。<br>① 新刊 - Overlay Magic Color 5（預覽版）（全彩 B5 折本）<br>② 透明膠膜提袋（30×40×10 cm）<br>③ 收納盒 DREAM BOX 2027<br>④ 亞克力鑰匙扣（附底座）<br>⑤ 特典自製卡×2（附卡片台紙）<br>⑥ 原創卡牌遊戲「Warp Machina」α 體驗版<br>※自製卡稀有度（UR / PSE / GMR）為隨機封入<br>※亞克力鑰匙扣本體與底座的兩面均貼有保護膜，請自行撕除。<br>※新刊的完成版將於下個月完成。此套組僅收錄預覽版。"
                 },
                 "gallery": [
-                    "./blog/20261229/products/c109-set/01.jpg",
+                    "./blog/20261229/products/c109-set/01.jpg?v=20261229d",
                     "./blog/20261229/products/c109-set/02.jpg",
                     "./blog/20261229/products/c109-set/03.jpg",
                     "./blog/20261229/products/c109-set/04.jpg",
@@ -2938,7 +2938,7 @@ const eventCatalog = {
                     "./blog/20261229/products/c109-set/08.jpg"
                 ],
                 "pages": [],
-                "thumb": "./blog/20261229/products/c109-set/01.jpg",
+                "thumb": "./blog/20261229/products/c109-set/01.jpg?v=20261229d",
                 "cta": { "enabled": false, "urlOverride": null, "label": null }
             },
             "sleeve-harpie": {
