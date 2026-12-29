@@ -290,7 +290,25 @@
         const msg = document.getElementById('status-msg');
         const wall = document.getElementById('wall');
 
-        let currentLang = [params.get('lang'), localStorage.getItem('siteLang')].find(l => Object.hasOwn(COPY, l || '')) || 'jp';
+        // A link's ?lang= wins, then the language already chosen on the site, then the browser.
+        function pickLang(query, stored, languages) {
+            const norm = (value) => {
+                const tag = String(value || '').toLowerCase().replace(/_/g, '-');
+                if (tag === 'jp' || tag === 'ja' || tag.startsWith('ja-')) return 'jp';
+                if (tag === 'en' || tag.startsWith('en-')) return 'en';
+                if (tag === 'zh' || tag.startsWith('zh')) return 'zh';
+                return '';
+            };
+            return norm(query) || norm(stored) || (languages || []).map(norm).find(Boolean) || 'jp';
+        }
+
+        let storedLang = '';
+        try { storedLang = localStorage.getItem('siteLang') || ''; } catch (e) { /* private mode */ }
+        let currentLang = pickLang(
+            params.get('lang'),
+            storedLang,
+            (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language]
+        );
         let busy = false;
         let result = null; // { error, retryAfter }, { waiting } or { href }
         let release = { released: true, releaseAt: null }; // the Worker holds the real date
@@ -364,8 +382,9 @@
         });
 
         function switchLang(lang) {
+            if (!Object.hasOwn(COPY, lang)) return;
             currentLang = lang;
-            localStorage.setItem('siteLang', lang);
+            try { localStorage.setItem('siteLang', lang); } catch (e) { /* private mode */ }
             document.documentElement.lang = lang === 'en' ? 'en' : lang === 'zh' ? 'zh-Hant' : 'ja';
             document.getElementById('currentLangDisplay').innerText = lang.toUpperCase();
             const storeLink = lang === 'jp' ? '/store.html?region=JP' : lang === 'en' ? '/store.html?region=GL' : '/store.html';

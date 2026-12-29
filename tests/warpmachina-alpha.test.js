@@ -10,7 +10,25 @@ const COPY = new Function(
   `return ${page.slice(page.indexOf("const COPY = ") + 13, page.indexOf("const params =")).trim().replace(/;$/, "")}`
 )();
 
+const pickLang = new Function(
+  `${page.slice(page.indexOf("function pickLang"), page.indexOf("let storedLang"))} return pickLang;`
+)();
+
 describe("Warp Machina alpha redeem page", () => {
+  it("follows the site language, then the browser, and does not default to Chinese", () => {
+    expect(pickLang("zh", "jp", ["en-US"])).toBe("zh");
+    expect(pickLang("ja", "en", ["zh-Hant"])).toBe("jp");
+    expect(pickLang("en-JP", null, ["zh-TW"])).toBe("en");
+    expect(pickLang(null, "jp", ["zh-Hant-TW", "en-JP"])).toBe("jp");
+    expect(pickLang(null, "en", ["ja-JP"])).toBe("en");
+    expect(pickLang(null, "zh-Hant", ["en-US"])).toBe("zh");
+    expect(pickLang(null, "", ["en-JP", "zh-Hant-TW", "ja-JP"])).toBe("en");
+    expect(pickLang(null, null, ["ja"])).toBe("jp");
+    expect(pickLang(null, null, ["zh-TW"])).toBe("zh");
+    expect(pickLang(null, null, ["fr-FR"])).toBe("jp");
+    expect(pickLang("", "nope", [])).toBe("jp");
+  });
+
   it("has the same complete copy in all three languages", () => {
     const keys = (o) => Object.entries(o).flatMap(([k, v]) => (typeof v === "object" ? keys(v).map((c) => `${k}.${c}`) : v ? k : []));
     expect(keys(COPY.en).sort()).toEqual(keys(COPY.jp).sort());
