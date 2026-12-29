@@ -3160,17 +3160,11 @@ const eventCatalog = {
                     "id": "warp-machina-demo",
                     "title": "新作デジタルカードゲーム 「ワープ・マキナ」デモ & 体験ブース",
                     "body": "C109会場では、星夢亭ブースとは別のサークルブースで『ワープ・マキナ』の試遊ができます。<br><br>セットに入っているα体験版とは別に、会場で実際にプレイできます。<br><br><strong>ブース：</strong>サークル「Studio StarDream」<br>水曜日（2日目）東地区 東７ホール Ａ48ab",
-                    "images": []
-                },
-                {
-                    "id": "fanbox-perk",
-                    "title": "FANBOX メンバー特典",
-                    "body": "FANBOX で <strong>月額 1,000円以上</strong> ご支援いただいているメンバーの方は、イベント会場で加入証明（スマートフォン画面など）をご提示いただくと、下記のFANBOX限定 PRカードをプレゼントいたします。<br><br>※お一人様1枚まで／数量に限りがある場合がございます。<br>※加入プラン・表示名が確認できる状態でご提示ください。",
                     "images": [
                         {
-                            "src": "./blog/20260719/extras/fanbox-pr-card.jpg",
-                            "alt": "FANBOX限定 PRカード（月額1,000円以上特典）",
-                            "caption": ""
+                            "src": "./blog/20261229/extras/warp-machina-demo.jpg",
+                            "alt": "ワープ・マキナ デモ＆体験ブース",
+                            "wide": true
                         }
                     ]
                 },
@@ -3185,6 +3179,18 @@ const eventCatalog = {
                             "caption": ""
                         }
                     ]
+                },
+                {
+                    "id": "fanbox-perk",
+                    "title": "FANBOX メンバー特典",
+                    "body": "FANBOX で <strong>月額 1,000円以上</strong> ご支援いただいているメンバーの方は、イベント会場で加入証明（スマートフォン画面など）をご提示いただくと、下記のFANBOX限定 PRカードをプレゼントいたします。<br><br>※お一人様1枚まで／数量に限りがある場合がございます。<br>※加入プラン・表示名が確認できる状態でご提示ください。",
+                    "images": [
+                        {
+                            "src": "./blog/20260719/extras/fanbox-pr-card.jpg",
+                            "alt": "FANBOX限定 PRカード（月額1,000円以上特典）",
+                            "caption": ""
+                        }
+                    ]
                 }
             ],
             "en": [
@@ -3192,17 +3198,11 @@ const eventCatalog = {
                     "id": "warp-machina-demo",
                     "title": "Warp Machina demo",
                     "body": "At Comic Market 109 you can try <strong>Warp Machina</strong> at a second circle booth, separate from the Hoshiyumetei booth.<br><br>This playable demo is in addition to the alpha trial packed in the C109 set.<br><br><strong>Booth:</strong> circle “Studio StarDream”<br>Wednesday (Day 2), East Area, East Hall 7, Ａ48ab",
-                    "images": []
-                },
-                {
-                    "id": "fanbox-perk",
-                    "title": "FANBOX member gift",
-                    "body": "FANBOX members on a plan of <strong>¥1,000 / month or more</strong> can receive the FANBOX-only PR card below by showing proof of membership (for example, the phone screen) at the booth.<br><br>One card per person. Quantity is limited.<br>Please show a screen where the plan and display name can be confirmed.",
                     "images": [
                         {
-                            "src": "./blog/20260719/extras/fanbox-pr-card.jpg",
-                            "alt": "FANBOX-only PR card (¥1,000/month and above)",
-                            "caption": ""
+                            "src": "./blog/20261229/extras/warp-machina-demo.jpg",
+                            "alt": "Warp Machina demo booth",
+                            "wide": true
                         }
                     ]
                 },
@@ -3217,6 +3217,18 @@ const eventCatalog = {
                             "caption": ""
                         }
                     ]
+                },
+                {
+                    "id": "fanbox-perk",
+                    "title": "FANBOX member gift",
+                    "body": "FANBOX members on a plan of <strong>¥1,000 / month or more</strong> can receive the FANBOX-only PR card below by showing proof of membership (for example, the phone screen) at the booth.<br><br>One card per person. Quantity is limited.<br>Please show a screen where the plan and display name can be confirmed.",
+                    "images": [
+                        {
+                            "src": "./blog/20260719/extras/fanbox-pr-card.jpg",
+                            "alt": "FANBOX-only PR card (¥1,000/month and above)",
+                            "caption": ""
+                        }
+                    ]
                 }
             ],
             "zh": [
@@ -3224,17 +3236,11 @@ const eventCatalog = {
                     "id": "warp-machina-demo",
                     "title": "Warp Machina 試玩",
                     "body": "C109 會場中，可以在星夢亭攤位以外的另一個社團攤位試玩《Warp Machina》。<br><br>這是現場可玩的試玩，和套組內附的 α 體驗版是分開的。<br><br><strong>攤位：</strong>社團「Studio StarDream」<br>星期三（第2日）東地區 東７ホール Ａ48ab",
-                    "images": []
-                },
-                {
-                    "id": "fanbox-perk",
-                    "title": "FANBOX 會員特典",
-                    "body": "在 FANBOX 以<strong>每月 1,000 日圓以上</strong>方案支持的會員，於會場出示加入證明（例如手機畫面），即可獲贈下方的 FANBOX 限定 PR 卡。<br><br>每人限一張，數量有限。<br>請出示可以確認方案與顯示名稱的畫面。",
                     "images": [
                         {
-                            "src": "./blog/20260719/extras/fanbox-pr-card.jpg",
-                            "alt": "FANBOX 限定 PR 卡（每月 1,000 日圓以上特典）",
-                            "caption": ""
+                            "src": "./blog/20261229/extras/warp-machina-demo.jpg",
+                            "alt": "Warp Machina 試玩",
+                            "wide": true
                         }
                     ]
                 },
@@ -3246,6 +3252,18 @@ const eventCatalog = {
                         {
                             "src": "./blog/20261229/extras/event-poster-janken.jpg",
                             "alt": "C109 社團海報（塞內特／猜拳獎品）",
+                            "caption": ""
+                        }
+                    ]
+                },
+                {
+                    "id": "fanbox-perk",
+                    "title": "FANBOX 會員特典",
+                    "body": "在 FANBOX 以<strong>每月 1,000 日圓以上</strong>方案支持的會員，於會場出示加入證明（例如手機畫面），即可獲贈下方的 FANBOX 限定 PR 卡。<br><br>每人限一張，數量有限。<br>請出示可以確認方案與顯示名稱的畫面。",
+                    "images": [
+                        {
+                            "src": "./blog/20260719/extras/fanbox-pr-card.jpg",
+                            "alt": "FANBOX 限定 PR 卡（每月 1,000 日圓以上特典）",
                             "caption": ""
                         }
                     ]
