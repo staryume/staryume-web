@@ -234,17 +234,17 @@ const siteData = {
     "translations": {
         "jp": {
             "hero_sub": "漫画家・イラストレーター",
-            "status_text": "東京 - COMIC1☆28 申込完了",
+            "status_text": "C109 星夢亭<br>2日目 東 ア-51ab<br>3日目 東 ク-45ab<br><span class=\"text-[11px] font-normal text-gray-300\">デモ Studio StarDream 東７ Ａ48ab</span>",
             "profile_desc": "星遥ゆめ<br><br>漫画家・イラストレーター。<br>同人サークル「星夢亭」主催。"
         },
         "en": {
             "hero_sub": "MANGAKA / ILLUSTRATOR",
-            "status_text": "Tokyo - COMIC1☆28 Enrolled",
+            "status_text": "C109 Hoshiyumetei<br>Day 2 East ア-51ab<br>Day 3 East ク-45ab<br><span class=\"text-[11px] font-normal text-gray-300\">Demo Studio StarDream East 7 Ａ48ab</span>",
             "profile_desc": "staryume<br><br>Mangaka & Illustrator. <br> Opreating Doujin Circle 'Hoshiyumetei'."
         },
         "zh": {
             "hero_sub": "漫畫家 / 插畫家",
-            "status_text": "東京 - COMIC1☆28 已報名",
+            "status_text": "C109 星夢亭<br>第2日 東 ア-51ab<br>第3日 東 ク-45ab<br><span class=\"text-[11px] font-normal text-gray-300\">試玩 Studio StarDream 東７ Ａ48ab</span>",
             "profile_desc": "星遙<br><br>漫畫家・插畫家. <br>同人社團「星夢亭」的幕後打雜。"
         }
     }

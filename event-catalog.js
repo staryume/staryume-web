@@ -3177,11 +3177,11 @@ const eventCatalog = {
                 {
                     "id": "poster-janken",
                     "title": "恒例のサークルポスタージャンケン大会",
-                    "body": "今回のC109イベント用サークルポスター（ブラマジガール）を、ジャンケン大会の勝者の方にプレゼントします！<br><br><strong>日時：</strong>各日 15:00頃〜（進行により前後する場合があります）<br><strong>場所：</strong>「星夢亭」ブース<br>　・2日目(水)　東 ア-51ab<br>　・3日目(木)　東 ク-45ab<br><br>ポスターを希望される方が複数いらっしゃった場合は、ジャンケンで勝者の方に無料でお渡しします。<br><br>※ブース前の案内もあわせてご確認ください。",
+                    "body": "今回のC109イベント用サークルポスター（セネト）を、ジャンケン大会の勝者の方にプレゼントします！<br><br><strong>日時：</strong>各日 15:00頃〜（進行により前後する場合があります）<br><strong>場所：</strong>「星夢亭」ブース<br>　・2日目(水)　東 ア-51ab<br>　・3日目(木)　東 ク-45ab<br><br>ポスターを希望される方が複数いらっしゃった場合は、ジャンケンで勝者の方に無料でお渡しします。<br><br>※ブース前の案内もあわせてご確認ください。",
                     "images": [
                         {
-                            "src": "./blog/20260719/extras/event-poster-janken.jpg",
-                            "alt": "C109 サークルポスター（ブラマジガール／ジャンケン景品）",
+                            "src": "./blog/20261229/extras/event-poster-janken.jpg",
+                            "alt": "C109 サークルポスター（セネト／ジャンケン景品）",
                             "caption": ""
                         }
                     ]
@@ -3209,11 +3209,11 @@ const eventCatalog = {
                 {
                     "id": "poster-janken",
                     "title": "Circle poster rock-paper-scissors",
-                    "body": "The C109 circle poster (Dark Magician Girl) goes to the winner of rock-paper-scissors!<br><br><strong>Time:</strong> around 15:00 each day (may shift with the schedule)<br><strong>Place:</strong> the Hoshiyumetei booth<br>・Day 2 (Wed) East ア-51ab<br>・Day 3 (Thu) East ク-45ab<br><br>If more than one person wants the poster, we play rock-paper-scissors and the winner receives it free.<br><br>Please also check the sign at the booth.",
+                    "body": "The C109 circle poster (Senet) goes to the winner of rock-paper-scissors!<br><br><strong>Time:</strong> around 15:00 each day (may shift with the schedule)<br><strong>Place:</strong> the Hoshiyumetei booth<br>・Day 2 (Wed) East ア-51ab<br>・Day 3 (Thu) East ク-45ab<br><br>If more than one person wants the poster, we play rock-paper-scissors and the winner receives it free.<br><br>Please also check the sign at the booth.",
                     "images": [
                         {
-                            "src": "./blog/20260719/extras/event-poster-janken.jpg",
-                            "alt": "C109 circle poster (Dark Magician Girl, rock-paper-scissors prize)",
+                            "src": "./blog/20261229/extras/event-poster-janken.jpg",
+                            "alt": "C109 circle poster (Senet, rock-paper-scissors prize)",
                             "caption": ""
                         }
                     ]
@@ -3241,11 +3241,11 @@ const eventCatalog = {
                 {
                     "id": "poster-janken",
                     "title": "慣例的社團海報猜拳大會",
-                    "body": "這次 C109 的社團海報（黑魔導女孩）會送給猜拳的贏家！<br><br><strong>時間：</strong>各日約 15:00 開始（可能依現場進度調整）<br><strong>地點：</strong>「星夢亭」攤位<br>・第2日（三）東 ア-51ab<br>・第3日（四）東 ク-45ab<br><br>如果同時有多位想要海報，就用猜拳決定，贏家免費獲得。<br><br>也請一併看攤位前的說明。",
+                    "body": "這次 C109 的社團海報（塞內特）會送給猜拳的贏家！<br><br><strong>時間：</strong>各日約 15:00 開始（可能依現場進度調整）<br><strong>地點：</strong>「星夢亭」攤位<br>・第2日（三）東 ア-51ab<br>・第3日（四）東 ク-45ab<br><br>如果同時有多位想要海報，就用猜拳決定，贏家免費獲得。<br><br>也請一併看攤位前的說明。",
                     "images": [
                         {
-                            "src": "./blog/20260719/extras/event-poster-janken.jpg",
-                            "alt": "C109 社團海報（黑魔導女孩／猜拳獎品）",
+                            "src": "./blog/20261229/extras/event-poster-janken.jpg",
+                            "alt": "C109 社團海報（塞內特／猜拳獎品）",
                             "caption": ""
                         }
                     ]
