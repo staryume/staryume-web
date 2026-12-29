@@ -314,11 +314,13 @@
         let release = { released: true, releaseAt: null }; // the Worker holds the real date
 
         function releaseDate() {
-            const locale = { jp: 'ja-JP', en: 'en-US', zh: 'zh-TW' }[currentLang];
-            const date = new Date(release.releaseAt).toLocaleString(locale, {
-                timeZone: 'Asia/Tokyo', month: 'long', day: 'numeric', weekday: 'short',
+            const parts = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Tokyo',
+                year: 'numeric', month: '2-digit', day: '2-digit',
                 hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-            });
+            }).formatToParts(new Date(release.releaseAt));
+            const get = (type) => parts.find((part) => part.type === type).value;
+            const date = `${get('year')}/${get('month')}/${get('day')} ${get('hour')}:${get('minute')}`;
             return COPY[currentLang].timeZone.replace('{date}', date);
         }
 

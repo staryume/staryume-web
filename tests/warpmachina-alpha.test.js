@@ -29,6 +29,11 @@ describe("Warp Machina alpha redeem page", () => {
     expect(pickLang("", "nope", [])).toBe("jp");
   });
 
+  it("prints the release as a Japan-time date that includes the year", () => {
+    expect(page).toContain("timeZone: 'Asia/Tokyo'");
+    expect(page).toContain("${get('year')}/${get('month')}/${get('day')} ${get('hour')}:${get('minute')}");
+  });
+
   it("has the same complete copy in all three languages", () => {
     const keys = (o) => Object.entries(o).flatMap(([k, v]) => (typeof v === "object" ? keys(v).map((c) => `${k}.${c}`) : v ? k : []));
     expect(keys(COPY.en).sort()).toEqual(keys(COPY.jp).sort());
